@@ -1,6 +1,6 @@
 import re as rex
 import heapq
-from collections import deque, Counter
+from collections import deque, Counter, UserDict
 from itertools import permutations, zip_longest
 from datetime import datetime
 
@@ -38,6 +38,9 @@ else:
     print("No", controller.search(testStr))
 
 
+# strr = "DressXOutfit"
+# re = rex.compile(r"(?:.+)(?:(s)\1)(?P<name>\B\w).+").search(strr) # X
+# print(re.groupdict())
 
 
 
@@ -72,7 +75,126 @@ ss = {
     'age': 10,
     'kin': ['Gemini', 'Princess-like']
 }
-print(ss["kin"])
+# print(ss["kin"])
+test_it = " tosin,joseph/emmanuel"
+# splitter = rex.split(r"\W+", test_it.strip(' '))
+splitter = rex.match(r"\W+", test_it.strip(' '))
+# print(splitter)
+
+'''
+s = "readar"
+
+def solve(s: str) -> list[str]:
+    counter = Counter(s)
+    print('Regular Count:', counter) # Counter({'r': 2, 'a': 2, 'e': 1, 'd': 1})
+    print('Regular Count in dict:', dict(counter)) # {'r': 2, 'e': 1, 'a': 2, 'd': 1}
+    print('Count Elements in list:', list(counter.elements())) # ['r', 'r', 'e', 'a', 'a', 'd']
+    print('Count items:', counter.items()) # dict_items([('r', 2), ('e', 1), ('a', 2), ('d', 1)])
+    print('Count Keys:', counter.keys()) # dict_keys(['r', 'e', 'a', 'd'])
+    print('Count, values:', counter.values()) # dict_values([2, 1, 2, 1])
+solve(s)
+'''
+
+# strr = "DressXOutfit"
+# re = rex.compile(r".+(?:(s)\1)(?P<name>\w).+").search(strr) # X
+# print(re.groups())
+
+from typing import TypedDict, NotRequired, Optional
+class Table(TypedDict):
+    id: int
+    name: str
+    parent_id: int | None
+    children: NotRequired[list] = []
+
+class UserTable(UserDict):
+    def __setitem__(self, key, item):
+        # Turns key to uppercase
+        # if isinstance(key, str):
+        #     key = key.upper()
+        return super().__setitem__(key, item)
+        
+user: UserTable = UserTable(username='Tosin', age=10)
+# user['username'] = 'Tosin'
+# user['age'] = 10
+
+print("User Dict:", user)
+
+
+prob = [
+    {"id": 1, "name": "Electronics", "parent_id": None},
+    {"id": 2, "name": "Laptops", "parent_id": 1},
+    {"id": 3, "name": "Smartphones", "parent_id": 1},
+    {"id": 4, "name": "Ultrabooks", "parent_id": 2},
+    {"id": 5, "name": "Gaming Laptops", "parent_id": 2},
+    {"id": 6, "name": "Accessories", "parent_id": None},
+]
+
+# prob = [
+#     {"id": 1, "name": "Electronics", "parent_id": None},
+#     {"id": 2, "name": "Laptops", "parent_id": 1},
+#     {"id": 3, "name": "Smartphones", "parent_id": 2},
+#     {"id": 4, "name": "Ultrabooks", "parent_id": 3},
+#     {"id": 5, "name": "Gaming Laptops", "parent_id": 4},
+#     {"id": 6, "name": "Accessories", "parent_id": None},
+# ]
+
+
+
+def table(arr: list[Table]) -> list[Table]:
+
+    res: list[Table] = []
+
+    def recursion(id: int) -> list[Table]:
+        sub: list[Table] = []
+        for row in arr:
+            child: Table = {}
+            if id == row['parent_id']:
+                child = row
+                grandChildren = recursion(child['id'])
+                child["children"] = grandChildren if len(grandChildren) > 0 else []
+                sub.append(child)
+        return sub
+
+    for row in arr:
+        if row['parent_id'] == None:
+            children = recursion(row['id'])
+            row['children'] = children
+            res.append(row)
+
+        # if row == arr[-1]:
+        #     st = [x for x in res if x['parent_id'] == None]
+        #     res = st
+    return res
+w = table(prob)
+# print(w)
+
+amount = 3
+
+def spiral(s: int) -> list[int]:
+    m = (s * s) + 1
+    matrix = [[0] * s for _ in range(s)]
+    # Right, Down, left, Up
+    direction = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    dir = 0
+    row, col = 0, 0
+
+    for i in range(1, m):
+        matrix[row][col] = i
+        nw_row, nw_col = row + direction[dir][0], col + direction[dir][1]
+
+        if 0 <= nw_row < s and 0 <= nw_col < s and matrix[nw_row][nw_col] == 0:
+            row, col = nw_row, nw_col
+        else:
+            dir = (dir + 1) % len(direction)
+            row, col = row + direction[dir][0], col + direction[dir][1]
+    return matrix
+print(*spiral(amount), sep='\n')
+
+
+        
+
+    
+
 
 
 
