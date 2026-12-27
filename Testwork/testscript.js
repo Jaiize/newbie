@@ -28,7 +28,7 @@ const no = them.map((pick) => pick.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "
 const strin = "created_at, username, name, id, email";
 // console.log('Testing in Progress...', strin.replace(/\b(?=([a-z]))/ig, 'user.')) // user.created_at, user.username, user.name, user.id, user.email
 // console.log('Testing in Progress...', strin.replace(/\B\w(?![a-z])(?![_])/g, u => u.toUpperCase())) // created_aT, usernamE, namE, iD, emaiL
-console.log('Testing in Progress...', strin.replace(/\B\w{3}(?![a-z])(?![_])/g, u => u.toUpperCase())); // created_AT, usernAME, nAME, id, emAIL
+console.log("Testing in Progress...", strin.replace(/\B\w{3}(?![a-z])(?![_])/g, (u) => u.toUpperCase())); // created_AT, usernAME, nAME, id, emAIL
 // console.log('Testing in Progress...', strin.replace(/\b\w/g, u => u.toUpperCase())) // Created_at, Username, Name, Id, Email
 // const putBefore = ['Hello', 'World!']
 // const cout = putBefore.map(d => d.replace(/\b(?=([a-zA-Z]))/, 'user.'))
@@ -109,10 +109,6 @@ const for_tags = [
 //   {Author: "Joseph", tagg: "Testing,Coding", published: true}
 // ]
 let tag_test = ["Coding", "Testing"];
-// const for_d = for_tags.filter((pick) => {
-//   return pick.tagg.includes("Coding")
-// })
-const for_multi = for_tags.filter((pick) => tag_test.every((t) => pick.tagg.includes(t)));
 const instead = {
     name: "Jaize",
     age: 12,
@@ -131,12 +127,15 @@ const ss = (s) => s;
 // console.log(ss(45))
 // const cryp = Math.round(Math.random() * 1e3)
 // console.log(cryp)
+let must = 60 * 60 * 1e3; // Min of 1hr
 let fresh_now = new Date();
 let Now = Date.now();
 let stamptwist = new Date(Now);
-let specific = 60 * 60 * 1000; // 1Hr: 1000 or 1e3
-let spec = new Date(Now + specific);
-console.log(`\nFresh: ${fresh_now} \nNow: ${Now} \nStampfiltered: ${stamptwist} \nSpecific: ${spec}\n`);
+let specific = 6 * 60 * 60 * 1000; // 6Hrs
+let sub = new Date(Now + specific);
+// ((Now + specific) - Now) < must => checks if sub is less than the minimum
+// (Now >= (Now + specific)) => checks for invalid checkout
+console.log(`\nFresh: ${fresh_now} \nNow: ${Now} - Combo: ${Now + specific} Now + (${specific}:1hr) \nStampfiltered: ${stamptwist} \nSpecific: ${specific} - ${sub}\nDifference: ${Now + specific - Now < must}\n`);
 let arrayStr = ["['Tosin', 'Joseph', 'Emmanuel']"];
 // const fub = (...nams: (string | number | boolean | Date)[]) => nams;
 // const y = fub(4, "Hello World!", false, new Date())
@@ -156,38 +155,45 @@ let check = arrayStr[0].split(",");
 //   check[i] = check[i].replace("]", '')
 // }
 // console.log(arrayStr, '\n', jsonStr, '\n', jsonPar, check, typeof check)
-// let ttt = "-T!osin Emmanuel Jos@eph-"
-// console.log(ttt.replace(/[^a-z0-9\s]+/ig, ''))
-let tag = "   tosin>Jaize,Jun/Emmanuel, Apr-Joe tag  user_tosin  ";
-let x = tag.trim().split(/\W+/);
-let k = x.map(r => r.replace(/\b\w/, u => "#" + u.toUpperCase()));
-console.log(x, k);
 // const _dev = {
 //   name: "Tosin",
 //   age: 10,
-//   occupation: "Full_stack_Dev" 
+//   occupation: "Full_stack_Dev"
 // }
-// const createQueryParams = (obj: Record<string, string | number>): string => {
-//   let xx = Object.entries(obj)
-//   let _res = '?'
-//   for (const [key, val] of xx){
-//     _res += key + '=' + val + '&'
+// Turning array to object, still returns undefined
+const value = ["name", "John Doe", "age", "12", "fam", "5"];
+let kk = -2;
+let vv = -1;
+let strad = new Map();
+for (let i = 0; i <= ((value.length / 2) - 1); i++) {
+    let s = value[(kk += 2)];
+    strad.set(s, value[(vv += 2)]);
+}
+console.log("Look here...", strad);
+// Nested function
+function tup() {
+    return (name, age) => {
+        return `${name} is ${age} years old!`;
+    };
+}
+// const tup = (): ((i: string) => string) => {
+//   return (i: string) => {
+//     return i
 //   }
-//   return _res.replace(/[&]$/, '')
 // }
-// console.log("Created Queries", createQueryParams(_dev))
+console.log(tup()("Tosin", 10));
 let base = ["Coding", "Testing"];
 // let base: string[] = []
 let concat = ["Tosin", "Emmanuel"];
-base.forEach(t => {
+base.forEach((t) => {
     concat.push(t);
 });
 // console.log("base:", base, "\nconcat:", concat)
-let ayo = concat.map(t => t);
-// let ayo = [...base, ...concat];
-// ayo.sort((a, b) => a.localeCompare(b)) // ASC
-// ayo.sort((a, b) => b.localeCompare(a)) // DSC
-// console.log(ayo);
+let exp = concat.map((t) => t);
+// let exp = [...base, ...concat];
+// exp.sort((a, b) => a.localeCompare(b)) // ASC
+// exp.sort((a, b) => b.localeCompare(a)) // DSC
+// console.log(exp);
 // const f = [10, 41, 2, 8, 6,]
 // console.log("Normal:", f)
 // const asc = f.sort((a, b) => a - b) // ASC

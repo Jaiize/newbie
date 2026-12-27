@@ -13,57 +13,57 @@ from itertools import permutations
 # or gain the zero(s) by using reverse=True (e.g 602436 -> 664320)
 
 def allSorted(li, reverse: bool = False, arryRes: bool = False):
-    if type(li) == list:
-        for i in range(len(li)):
-            for j in range(i + 1, len(li)):
-                if reverse:
-                    if li[i] < li[j]:
-                        temp = li[i]
-                        li[i] = li[j]
-                        li[j] = temp
-                else:
-                    if li[i] > li[j]:
-                        temp = li[i]
-                        li[i] = li[j]
-                        li[j] = temp
-
-    if type(li) == str:
-        res = [x for x in li]
-        for i in range(len(res)):
-            for j in range(i + 1, len(res)):
-                if reverse:
-                    if res[i] < res[j]:
-                        temp = res[i]
-                        res[i] = res[j]
-                        res[j] = temp
-                else:
-                    if res[i] > res[j]:
-                        temp = res[i]
-                        res[i] = res[j]
-                        res[j] = temp
-        if arryRes:
-            return res
-        res = (''.join(res))
-        li = res
-
-    if type(li) == int:
-        res = [x for x in str(li)]
-        for i in range(len(res)):
-            for j in range(i + 1, len(res)):
-                if reverse:
-                    if res[i] < res[j]:
-                        temp = res[i]
-                        res[i] = res[j]
-                        res[j] = temp
-                else:
-                    if res[i] > res[j]:
-                        temp = res[i]
-                        res[i] = res[j]
-                        res[j] = temp
-        if arryRes:
-            return [x for x in res]
-        res = (''.join(res))
-        li = int(res)
+   if type(li) == list:
+           for i in range(len(li)):
+               for j in range(i + 1, len(li)):
+                   if reverse:
+                       if li[i] < li[j]:
+                           temp = li[i]
+                           li[i] = li[j]
+                           li[j] = temp
+                   else:
+                       if li[i] > li[j]:
+                           temp = li[i]
+                           li[i] = li[j]
+                           li[j] = temp
+   
+       if type(li) == str:
+           res = [x for x in li]
+           for i in range(len(res)):
+               for j in range(i + 1, len(res)):
+                   if reverse:
+                       if res[i] < res[j]:
+                           temp = res[i]
+                           res[i] = res[j]
+                           res[j] = temp
+                   else:
+                       if res[i] > res[j]:
+                           temp = res[i]
+                           res[i] = res[j]
+                           res[j] = temp
+           if arryRes:
+               return res
+           res = (''.join(res))
+           li = res
+   
+       if type(li) == int:
+           res = [x for x in str(li)]
+           for i in range(len(res)):
+               for j in range(i + 1, len(res)):
+                   if reverse:
+                       if res[i] < res[j]:
+                           temp = res[i]
+                           res[i] = res[j]
+                           res[j] = temp
+                   else:
+                       if res[i] > res[j]:
+                           temp = res[i]
+                           res[i] = res[j]
+                           res[j] = temp
+           if arryRes:
+               return [int(x) for x in res]
+           res = (''.join(res))
+           li = int(res)
 
     # Not tested yet!
     # if type(li) == None:
@@ -79,7 +79,7 @@ sL = [7, 2, 8, 6, 4]
 print(allSorted(sL))
 
 ------------------------------------------------------------------------------
-# Insert engine (supports negative indexing)
+# Insert engine (supports negative indexing anywhere from 0 - N)
 # nn = [6, 4, 3, 5, 1, 8, 2, 9]
 # k = -10
 
@@ -101,7 +101,7 @@ print(allSorted(sL))
 # print(inserted(nn, k, -1))
 
 ------------------------------------------------------------------------------
-# pop engine (supports negative indexing)
+# pop engine (supports negative indexing anywhere from 0 - N)
 # nn = [4, 3, 5, 1, 8]
 # k = 5
 
@@ -219,7 +219,7 @@ print(testStr)
 # string = "121Jaize457Tosin405" # 4Jaize16Tosin9
 # string = "121212Jaize45" # 9Jaize9
 # string = "121212Jaize444" # 9Jaize12
-string = ["passw88", "47passw444", "passw44", "passw11"]
+string = ["passw88", "47passw444", "passw44", "passw11"] # ['passw16', '11passw12', 'passw8', 'passw2']
 
 
 def dupString(s: str | list[str]) -> str:
@@ -311,6 +311,7 @@ for i in front:
 for i in pair:
     for j in i:
         if j == 8:
+        # if j is pair[-1][-1]
             print(j, end='')
             continue
         print(j, end=', ')
@@ -350,26 +351,23 @@ first = 'Jaize'
 second = [1, 4, 2, 3, 8, 5]
 third = ["T", "y", "c", "o", "o", "n"]
 fourth = ["Emmanuel", "jaize", "Tosin"]
-seeAllthem = [first, second, third, fourth]
+seeAllthem = [first, second, third, fourth] # -> Jaize, 1, 4, 2, 3, 8, 5, Tycoon, Emmanuel, jaize, Tosin
 
-def ultimateProx(allOf: list) -> list[int, str]:
+def ultimateProx(all: list) -> list[int, str]:
     res = []
-    for i in allOf:
-        if type(i) == list:
-            if type(i[0]) == str:
-                if len(i[0]) == 1:
-                    # all = (''.join(i))
-                    all = (''.join(x for x in i))
-                    res.append(all)
-                    continue
-                else:
-                    res.extend(i)
-                    continue
-            else:
-                res.extend(i)
+        for x in all:
+            if type(x) == str:
+                res.append(x)
                 continue
-        res.append(i)
-    return res
+            if type(x) == list and type(x[0]) == int:
+                res.extend(x)
+                continue
+            if type(x) == list and type(x[0]) == str:
+                if len(x[0]) == 1:
+                    res.append((''.join(x)))
+                    continue
+                res.extend(x)
+        return res
          
 today = ultimateProx(seeAllthem)
 print(*today, sep=", ")
@@ -502,6 +500,7 @@ def isOneBit(bits: list[int]) -> bool:
     #     if len(bits) == i:
     #         seen = True
     # return seen
+    
     i = 0
     while i < len(bits) - 1:
         i += bits[i] + 1
@@ -718,12 +717,12 @@ title = "AAB" # 8
 # title = "AAABBC" # 188
 
 def Perm(n: str) -> int:
-    m = len(n)
+    m = 1
     mSet = set()
-    while m > 0:
+    while m <= len(n):
         for i in permutations(n, m):
             mSet.add(i)
-        m -= 1    
+        m += 1    
     return len(mSet)
 
 perm = Perm(title)
@@ -745,6 +744,18 @@ def balancedStrSplit(s: str) -> int:
         if bal == 0:
             count += 1
     return count
+    # 2nd method
+    # equal = 0
+    # ar = 0
+    # el = 0
+    # for i in s:
+    #     if i == "R":
+    #         ar += 1
+    #     elif i == "L":
+    #         el += 1
+    #     if ar == el:
+    #         equal += 1
+    # return equal
 fin = balancedStrSplit(sss)
 # print(fin)
 
@@ -830,7 +841,7 @@ strs = ["flower", "flow", "flight"] # "fl"
 def commonPrefix(string: list[int]) -> str:
 
     count = Counter(string[0])
-    for i in string:
+    for i in string[1:]:
         count = count & Counter(i)
     return (''.join(list(count.elements())))
 print(commonPrefix(strs))
@@ -885,6 +896,7 @@ goal = "defdefabcabcdef"
 
 def rotateString(s: str, goal: str) -> bool:
     for _ in range(len(s)):
+        # s = s[1:] + s[:1]
         s = s[1:] + s[0]
         if s == goal:
             return True
@@ -910,7 +922,7 @@ nums = [11, 7, 1, 8, 5, 7, 12, 7] # [7]
 def majorityElement(nums: list[int]) -> list[int]:
     res = []
     # done, remain = divmod(len(nums), 3)
-    # Which ele. that appeared more than the len of the list // 3 ( > one-third of its length)
+    # What ele. appeared more than the len of the list // 3 ( > one-third of its length)
     done = len(nums) // 3
 
     count = Counter(nums)
@@ -1026,7 +1038,8 @@ r = 3
 def rotateList(rot: list[int], r: int) -> list[int]:
     # Or
     # r %= len(rot)
-    # return rot[:] = rot[-r:] + rot[:-r]
+    # rot[:] = rot[-r:] + rot[:-r]
+    # return rot 
     for i in range(r):
         rot[:] = rot[-1:] + rot[:-1]
     return rot
@@ -1085,10 +1098,10 @@ def triplets(nums: list[int], tri: int) -> list[int]:
 # More Efficient (Mine)
 def triplets(nums: list[int], tri: int) -> list[int]:
     res = set()
-    for i, j, k in permutations(nums, tri):
-        if i + j + k == 0:
-            all = sorted([i, j, k])
-            res.add((all[0], all[1], all[2]))
+    for x in permutations(nums, tri):
+        if sum(list(x)) == 0:
+            sort = sorted([y for y in list(x)])
+            res.add(tuple(sort))
 
             # For list variable
             # if [all[0], all[1], all[2]] not in [[y for y in x] for x in store]:
@@ -1149,8 +1162,8 @@ t = 82
 def solve(paths: list[int], target: int) -> list[int]:
     if len(paths) == 0: return []
     store = set()
-    for x, y, z in permutations(paths, 3):
-        Sum = x + y + z
+    for x in permutations(paths, 3):
+        Sum = sum(list(x))
         store.add(Sum)
         if Sum == target: return Sum
     
@@ -1366,6 +1379,7 @@ def unique(nums: list[int], many: int) -> list[int]:
         count, step = 0, 0
         while step < len(i):
             if list(i).count(i[step]) == 1: count += 1
+            else: break
             step += 1
         if count == many: return list(i)
     return -1
@@ -1858,7 +1872,7 @@ test_Work = [4, 2, 8, 1, 3, 7, 0]
 # print(*nums[::-1], sep=', ') # Everything reversely 
 # [:2:-1] # Before printing reversely, stop after the index 2
 # [2::-1] # Print index 2 then print reversely before index 2
-# print(test_Work[1:4:2]) # if it's not counting backwards, the middle [:*:] rep. size otherwise the middle rep. index b4 stop!
+# print(test_Work[1:4:2]) # T middle rep. index (0-based) b4 stop!
 # test_Work[4:0:-1] # -> 3 1 8 2 Starting point, ending point, and reversed print
 # test_Work[1:5][::-1] # Result is same as above
 # print(*nums[::-2], sep=', ') # -1 then count 2 backward at each print -> 4, 1, -1, -3, -2
